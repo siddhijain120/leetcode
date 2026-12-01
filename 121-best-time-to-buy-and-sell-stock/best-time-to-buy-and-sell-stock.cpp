@@ -1,12 +1,16 @@
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int min_price = prices[0];
+        //sliding window
         int profit = 0;
-        for(int i  = 1; i < prices.size(); i++){
-            int curr = prices[i]-min_price;
-            profit = max(profit,curr);
-            min_price = min(min_price, prices[i]);
+        int left = 0, right = 1;
+        while(right < prices.size()){
+            if(prices[left] < prices[right]){
+                profit = max(profit, prices[right]- prices[left]);
+            } else {
+                left = right;
+            }
+            right++;
         }
         return profit;
     }
