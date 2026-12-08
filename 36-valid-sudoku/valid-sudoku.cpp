@@ -1,40 +1,35 @@
 class Solution {
 public:
     bool isValidSudoku(vector<vector<char>>& board) {
-        unordered_map<char, int>mp;
-        for(int i = 0; i < board.size(); i++){
-            for(int j = 0; j < board[0].size(); j++) {
-                if(mp[board[i][j]]){
-                    return false;
-                }
-                if(board[i][j] != '.') mp[board[i][j]]++;
+        
+        for(int i = 0; i < 9; i++){
+            vector<int>arr(10,0);
+            for(int j = 0; j < 9; j++){
+                if(board[i][j] == '.') continue;
+                else arr[board[i][j]-'0']++;
+                if(arr[board[i][j]-'0'] > 1) return false;
             }
-            mp.clear();
         }
-        for(int i = 0; i < board.size(); i++){
-            for(int j = 0; j < board[i].size(); j++) {
-                if(mp[board[j][i]]){
-                    return false;
-                }
-                if(board[j][i] != '.') mp[board[j][i]]++;
+        for(int j = 0; j < 9; j++){
+            vector<int>arr(10,0);
+            for(int i = 0; i < 9; i++){
+                if(board[i][j] == '.') continue;
+                else arr[board[i][j] - '0']++;
+                if(arr[board[i][j] -'0'] > 1) return false;
             }
-            mp.clear();
         }
-        for(int i = 0; i < 9; i += 3) {
-            for(int j = 0; j < 9; j += 3) {
-                mp.clear();
-                for(int r = i; r < i+3; r++) {
-                    for(int c = j; c < j+3; c++) {
-                        if(board[r][c] != '.') {
-                            if(mp[board[r][c]] > 0)
-                                return false;
-                            mp[board[r][c]]++;
-                        }
+        for(int r = 0; r < 9; r+=3){
+            for(int c = 0; c < 9; c += 3){
+                vector<int>arr(10,0);
+                for(int i = r; i < r+3; i++){
+                    for(int j = c; j < c+3; j++){
+                        if(board[i][j] == '.') continue;
+                        else arr[board[i][j]-'0']++;
+                        if(arr[board[i][j] -'0'] > 1) return false;
                     }
                 }
             }
         }
-
         return true;
     }
 };
